@@ -10,6 +10,11 @@ the update.
 ### Fixed
 
 - A repeated result with a call ID now leaves parallel calls to the same tool and their pending approvals intact.
+- Offline hooks stay queued until their session history is saved. A failed write is shown in the menu and retried. Restarting after a write no longer counts a queued turn twice.
+
+### Changed
+
+- Startup reads session history once, including the check for expired tool details.
 
 ## [0.2.10] - 2026-12-08
 

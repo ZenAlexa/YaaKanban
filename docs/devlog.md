@@ -1,5 +1,13 @@
 # Devlog
 
+## fix(history): acknowledge offline hooks after SQLite commit
+
+`e42d60a` | 2027-01-01
+
+- **Changes**: Save replay receipts, session snapshots and derived activity together. Retry failed writes, track listener health separately and trim expired tool details during the initial history load.
+- **Reason**: A quit during the save delay or a busy database could leave a turn count with no session and no queued hooks.
+- **Result**: Replayed a queued prompt and stop through process loss, a write lock, a failed activity insert and a leftover file after commit. Each recovered one session and one finished turn. The history scan covers the retention threshold and reopens the trimmed record.
+
 ## docs(telemetry): explain the first-run statistics choice
 
 `b4ff0b1` | 2027-01-01
