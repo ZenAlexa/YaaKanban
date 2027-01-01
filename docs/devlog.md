@@ -1,5 +1,13 @@
 # Devlog
 
+## docs(telemetry): explain the first-run statistics choice
+
+`b4ff0b1` | 2027-01-01
+
+- **Changes**: Describe the initial ledger, the preselected setup switch, Done, skipping setup and the separate prompt.
+- **Reason**: The README and telemetry guide described the empty ledger as the default users would see in setup.
+- **Result**: Checked the setup and prompt paths, fresh CLI state, a saved refusal and DO_NOT_TRACK. No settings or reporting behavior changed.
+
 ## fix(core): reconcile permission results across partial hooks
 
 `f172b41` | 2027-01-01
