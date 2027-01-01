@@ -1,8 +1,16 @@
 # Devlog
 
+## fix(app): clarify actor isolation and callback captures
+
+`e3c8443` | 2027-01-01
+
+- **Changes**: Expose the immutable Wave identifier outside the main actor, retrieve the bundle-guarded notification center inside the withdrawal callback, and capture the report owner weakly from the queue onward. Run modal alerts on the same main run loop without unsafe aliases and apply the telemetry snapshot directly.
+- **Reason**: Swift 6.4.2 flagged actor and capture mismatches, an unnecessary unsafe annotation and a mutable local in the app target.
+- **Result**: Clean `make test` (333 tests) and `make l10n` (525 keys across nine translations) passed with no compiler warnings in the existing Swift 5 language mode.
+
 ## fix(l10n): support Python 3.9 and 3.11 in the translation check
 
-`PENDING` | 2027-01-01
+`732a6c5` | 2027-01-01
 
 - **Changes**: Use `os.path.relpath` for the source location in missing-key diagnostics.
 - **Reason**: `Path.relative_to(walk_up=True)` raised a TypeError on Apple Python 3.9 and Python 3.11, stopping `make l10n` before it checked any translation.
